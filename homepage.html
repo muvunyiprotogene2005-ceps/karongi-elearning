@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karongi e-Learning Center - Home</title>
+  <style>
+    body {
+      margin:0; font-family:Poppins,sans-serif;
+      background:url("https://upload.wikimedia.org/wikipedia/commons/d/d1/Lake_Kivu%2C_Rwanda.jpg") center/cover fixed no-repeat;
+      color:white; text-align:center;
+    }
+    header {
+      background:rgba(0,0,0,0.6);
+      padding:20px; font-size:24px; font-weight:bold;
+    }
+    main {
+      margin-top:80px;
+      background:rgba(0,0,0,0.5);
+      display:inline-block;
+      padding:30px;
+      border-radius:15px;
+    }
+    button {
+      background:#1e3799;
+      color:white;
+      border:none;
+      padding:10px 20px;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:16px;
+      margin-top:15px;
+    }
+    button:hover{background:#0a3d62;}
+  </style>
+</head>
+<body>
+  <header>🌊 Karongi e-Learning Center</header>
+  <main>
+    <h1>Welcome to Lake Kivu’s Knowledge Hub!</h1>
+    <p id="welcomeText"></p>
+    <p>Explore ICT, Business, Agriculture, and more from the heart of Karongi District.</p>
+    <button onclick="logout()">Logout</button>
+  </main>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("userData"));
+    const loggedIn = localStorage.getItem("loggedIn");
+    if(!loggedIn || !user){ window.location.href="login.html"; }
+    document.getElementById("welcomeText").innerText = `Hello ${user.name}, enjoy learning!`;
+
+    function logout(){
+      localStorage.removeItem("loggedIn");
+      window.location.href="login.html";
+    }
+  </script>
+</body>
+</html>

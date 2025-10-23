@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - Karongi e-Learning Center</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Poppins, sans-serif;
+      background: url("https://upload.wikimedia.org/wikipedia/commons/d/d1/Lake_Kivu%2C_Rwanda.jpg") center/cover no-repeat;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .box {
+      width: 320px; padding: 30px; border-radius: 15px;
+      background: rgba(255,255,255,0.9); text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    h2 {color:#0a3d62;}
+    input {
+      width:90%; margin:8px 0; padding:10px; border:1px solid #ccc;
+      border-radius:5px; font-size:15px;
+    }
+    button {
+      width:95%; background:#0a3d62; color:white; border:none;
+      padding:10px; border-radius:6px; font-size:16px; cursor:pointer;
+    }
+    button:hover {background:#1e3799;}
+    a {display:block; margin-top:10px; color:#1e3799; text-decoration:none;}
+    a:hover{text-decoration:underline;}
+    #msg {margin-top:10px; font-size:14px;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Create Account</h2>
+    <input id="name" placeholder="Full Name">
+    <input id="email" placeholder="Email">
+    <input id="user" placeholder="Username">
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="signup()">Sign Up</button>
+    <a href="login.html">Already registered? Login</a>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    function signup(){
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const user=document.getElementById('user').value.trim();
+      const pass=document.getElementById('pass').value.trim();
+      const msg=document.getElementById('msg');
+
+      if(!name||!email||!user||!pass){
+        msg.style.color="red"; msg.innerText="Please fill all fields."; return;
+      }
+      const data={name,email,user,pass};
+      localStorage.setItem('userData',JSON.stringify(data));
+      localStorage.setItem('loggedIn','true');
+      msg.style.color="green"; msg.innerText="Account created! Redirecting...";
+      setTimeout(()=>{window.location.href="index.html";},1500);
+    }
+  </script>
+</body>
+</html>
